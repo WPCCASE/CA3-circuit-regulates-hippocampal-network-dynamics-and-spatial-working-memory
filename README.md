@@ -6,13 +6,13 @@ Custom MATLAB code for online hippocampal ripple detection and closed-loop optog
 
 - MATLAB
 - Signal Processing Toolbox
-- Data Acquisition Toolbox (online recording only)
-- NI support package and NI-DAQmx driver (online recording only)
-- Compatible NI hardware, such as PCIe-6351 (online recording only)
+- Data Acquisition Toolbox
+- NI support package and NI-DAQmx driver
+- Compatible NI hardware, such as PCIe-6351
 
-## Installation and online recording
+## Installation and operation
 
-Download the files and place them in the MATLAB working directory. No compilation or separate installation is required.
+Download the MATLAB source file and place it in the MATLAB working directory. No compilation or separate installation of the custom code is required.
 
 Launch the GUI:
 
@@ -26,28 +26,14 @@ The ripple frequency band, detection thresholds, minimum detection duration, ref
 
 Stimulation must be explicitly armed. Verify output timing and pulse duration independently before use.
 
-## Offline demonstration
+## Demonstration and expected output
 
-The offline demonstration does not require NI hardware. Place `sample_data.h5` and `demo_offline_ripple_detection.m` in the same folder and run:
+The code is designed for online electrophysiological acquisition and closed-loop optogenetic stimulation using National Instruments data acquisition hardware.
 
-```matlab
-[T,S,summary] = demo_offline_ripple_detection('sample_data.h5');
-```
+To test the code, launch the GUI, connect a compatible NI device, and configure the input and output channels.
 
-The script uses the parameters stored in the sample recording by default. Users can also customize detection parameters:
+The provided `sample_data.h5` file contains representative experimental output, including raw LFP signals, processed ripple-band signals, detection timestamps, and estimated stimulation command signals.
 
-```matlab
-settings = struct('refractorySec',0.5,'minDetectMs',15);
-[T,S,summary] = demo_offline_ripple_detection('sample_data.h5',settings);
-```
+The sample dataset demonstrates the expected output format and is not intended as input to the GUI.
 
-## Expected output
-
-The demonstration compares detected ripple timestamps with the recorded triggers and generates:
-
-- replay_triggers.csv
-- replay_parameters.json
-
-Runtime depends on the recording length and computer performance.
-
-Online recordings are saved in HDF5 or binary format. Detection timestamps represent algorithm detection times rather than measured stimulation onset times. The saved stimulation command trace is not a hardware-recorded TTL signal.
+The recording duration is user-defined. Running the complete acquisition and stimulation program requires compatible NI hardware.
